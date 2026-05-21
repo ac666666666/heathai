@@ -53,8 +53,8 @@ chatRouter.post('/', async (req, res) => {
 
     const stream = await llm.stream([
       { role: 'system', content: SYSTEM_PROMPT + context },
-      ...messages,
-    ]);
+      ...messages as Array<{ role: string; content: string }>,
+    ] as any);
 
     for await (const chunk of stream) {
       const text = typeof chunk.content === 'string' ? chunk.content : '';

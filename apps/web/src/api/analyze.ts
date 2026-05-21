@@ -17,19 +17,27 @@ HDL-C: 1.2
 
 export async function analyzeReport(
   fileOrText: File | string,
-  onEvent: (event: string, data: any) => void
+  onEvent: (event: string, data: any) => void,
+  reportType?: string
 ) {
   let response: Response;
 
   if (fileOrText instanceof File) {
     const formData = new FormData();
     formData.append('file', fileOrText);
+    if (reportType && reportType !== 'auto') {
+      formData.append('reportType', reportType);
+    }
     response = await fetch('/api/analyze', { method: 'POST', body: formData });
   } else {
+    const body: Record<string, string> = { text: fileOrText };
+    if (reportType && reportType !== 'auto') {
+      body.reportType = reportType;
+    }
     response = await fetch('/api/analyze', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: fileOrText }),
+      body: JSON.stringify(body),
     });
   }
 

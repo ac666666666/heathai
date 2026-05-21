@@ -3,12 +3,15 @@ import { extractIndicatorsNode } from '../nodes/extractIndicators.js';
 import { classifyRiskNode } from '../nodes/classifyRisk.js';
 import { retrieveKBNode } from '../nodes/retrieveKB.js';
 import { generateNode } from '../nodes/generate.js';
-import type { Indicator } from '../types/index.js';
+import { detectReportTypeNode } from '../nodes/detectReportType.js';
+import type { Indicator, ReportType } from '../types/index.js';
 
 /**
  * 报告解读工作流：
  *
  *   START
+ *     ↓
+ *   detectReportType    (识别报告类型)
  *     ↓
  *   extractIndicators   (提取指标)
  *     ↓
@@ -22,7 +25,11 @@ import type { Indicator } from '../types/index.js';
  */
 
 const ReportState = Annotation.Root({
-  rawText: Annotation<string>(),
+  rawText: Annotation<string>({ reducer: (_, next) => next, default: () => '' }),
+  reportType: Annotation<ReportType>({
+    reducer: (_, next) => next,
+    default: () => 'biochemistry' as ReportType,
+  }),
   indicators: Annotation<Indicator[]>({
     reducer: (_, next) => next,
     default: () => [],
@@ -31,7 +38,7 @@ const ReportState = Annotation.Root({
     reducer: (_, next) => next,
     default: () => [],
   }),
-  riskLevel: Annotation<'low' | 'medium' | 'high'>({
+  riskLevel: Annotation<'low' | 'medium' | 'high' | 'unknown'>({
     reducer: (_, next) => next,
     default: () => 'low',
   }),
@@ -51,11 +58,13 @@ const ReportState = Annotation.Root({
 
 export function buildReportGraph() {
   const graph = new StateGraph(ReportState)
+    .addNode('detectReportType', detectReportTypeNode)
     .addNode('extractIndicators', extractIndicatorsNode)
     .addNode('classifyRisk', classifyRiskNode)
     .addNode('retrieveKB', retrieveKBNode)
     .addNode('generate', generateNode)
-    .addEdge(START, 'extractIndicators')
+    .addEdge(START, 'detectReportType')
+    .addEdge('detectReportType', 'extractIndicators')
     .addEdge('extractIndicators', 'classifyRisk')
     .addEdge('classifyRisk', 'retrieveKB')
     .addEdge('retrieveKB', 'generate')

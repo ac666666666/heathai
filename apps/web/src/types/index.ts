@@ -1,3 +1,5 @@
+export type ReportType = 'blood_routine' | 'biochemistry' | 'urinalysis' | 'imaging';
+
 export interface Indicator {
   name: string;
   value: number | string;

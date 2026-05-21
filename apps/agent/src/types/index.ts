@@ -1,3 +1,5 @@
+export type ReportType = 'blood_routine' | 'biochemistry' | 'urinalysis' | 'imaging';
+
 /**
  * 体检指标
  */
@@ -14,9 +16,10 @@ export interface Indicator {
  */
 export interface ReportAnalysisState {
   rawText: string;
+  reportType: ReportType;
   indicators: Indicator[];
   abnormalIndicators: Indicator[];
-  riskLevel: 'low' | 'medium' | 'high';
+  riskLevel: 'low' | 'medium' | 'high' | 'unknown';
   retrievedDocs: string[];
   finalAnswer: string;
   error?: string;

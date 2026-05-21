@@ -8,3 +8,7 @@ build
 .lancedb/
 knowledge-base/processed/*.json
 !knowledge-base/processed/.gitkeep
+
+# extra env rules
+.env.*
+!.env.example
