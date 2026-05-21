@@ -1,6 +1,14 @@
 export type ReportType = 'blood_routine' | 'biochemistry' | 'urinalysis' | 'imaging';
 
 /**
+ * 用户画像（用于差异化参考范围）
+ */
+export interface UserProfile {
+  gender?: 'male' | 'female' | 'unknown';
+  ageGroup?: 'child' | 'adult' | 'elderly' | 'unknown'; // 儿童<14, 成人14-65, 老年>65
+}
+
+/**
  * 体检指标
  */
 export interface Indicator {
@@ -17,6 +25,7 @@ export interface Indicator {
 export interface ReportAnalysisState {
   rawText: string;
   reportType: ReportType;
+  profile: UserProfile;
   indicators: Indicator[];
   abnormalIndicators: Indicator[];
   riskLevel: 'low' | 'medium' | 'high' | 'unknown';

@@ -4,7 +4,7 @@ import { classifyRiskNode } from '../nodes/classifyRisk.js';
 import { retrieveKBNode } from '../nodes/retrieveKB.js';
 import { generateNode } from '../nodes/generate.js';
 import { detectReportTypeNode } from '../nodes/detectReportType.js';
-import type { Indicator, ReportType } from '../types/index.js';
+import type { Indicator, ReportType, UserProfile } from '../types/index.js';
 
 /**
  * 报告解读工作流：
@@ -13,7 +13,7 @@ import type { Indicator, ReportType } from '../types/index.js';
  *     ↓
  *   detectReportType    (识别报告类型)
  *     ↓
- *   extractIndicators   (提取指标)
+ *   extractIndicators   (提取指标 + LLM 兜底)
  *     ↓
  *   classifyRisk        (风险分级)
  *     ↓
@@ -29,6 +29,10 @@ const ReportState = Annotation.Root({
   reportType: Annotation<ReportType>({
     reducer: (_, next) => next,
     default: () => 'biochemistry' as ReportType,
+  }),
+  profile: Annotation<UserProfile>({
+    reducer: (_, next) => next,
+    default: () => ({ gender: 'unknown', ageGroup: 'unknown' }),
   }),
   indicators: Annotation<Indicator[]>({
     reducer: (_, next) => next,

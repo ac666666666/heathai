@@ -1,10 +1,18 @@
-import { createDeepSeekClient } from './deepseek.js';
+import { ChatOpenAI } from '@langchain/openai';
 
 export async function ocrImage(buffer: Buffer, mimeType: string): Promise<string> {
   const base64 = buffer.toString('base64');
   const dataUrl = `data:${mimeType};base64,${base64}`;
 
-  const llm = createDeepSeekClient(false);
+  // 使用阿里云通义千问视觉模型（DeepSeek 暂不支持视觉）
+  const llm = new ChatOpenAI({
+    apiKey: process.env.ALIYUN_API_KEY || 'mock',
+    model: process.env.ALIYUN_VISION_MODEL || 'qwen-vl-max',
+    configuration: {
+      baseURL: process.env.ALIYUN_BASE_URL || 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+    },
+    temperature: 0.1,
+  });
 
   const response = await llm.invoke([
     {

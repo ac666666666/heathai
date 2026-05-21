@@ -15,25 +15,32 @@ HDL-C: 1.2
 尿酸: 480
 `;
 
+export interface AnalyzeOptions {
+  reportType?: string;
+  gender?: 'male' | 'female' | 'unknown';
+  ageGroup?: 'child' | 'adult' | 'elderly' | 'unknown';
+}
+
 export async function analyzeReport(
   fileOrText: File | string,
   onEvent: (event: string, data: any) => void,
-  reportType?: string
+  options: AnalyzeOptions = {}
 ) {
+  const { reportType, gender, ageGroup } = options;
   let response: Response;
 
   if (fileOrText instanceof File) {
     const formData = new FormData();
     formData.append('file', fileOrText);
-    if (reportType && reportType !== 'auto') {
-      formData.append('reportType', reportType);
-    }
+    if (reportType && reportType !== 'auto') formData.append('reportType', reportType);
+    if (gender) formData.append('gender', gender);
+    if (ageGroup) formData.append('ageGroup', ageGroup);
     response = await fetch('/api/analyze', { method: 'POST', body: formData });
   } else {
     const body: Record<string, string> = { text: fileOrText };
-    if (reportType && reportType !== 'auto') {
-      body.reportType = reportType;
-    }
+    if (reportType && reportType !== 'auto') body.reportType = reportType;
+    if (gender) body.gender = gender;
+    if (ageGroup) body.ageGroup = ageGroup;
     response = await fetch('/api/analyze', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

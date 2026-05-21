@@ -69,6 +69,13 @@ analyzeRouter.post('/', upload.single('file'), async (req, res) => {
       initialState.reportType = overrideType;
     }
 
+    // Accept user profile (gender / ageGroup) from frontend
+    const validGender = ['male', 'female', 'unknown'];
+    const validAge = ['child', 'adult', 'elderly', 'unknown'];
+    const gender = validGender.includes(req.body?.gender) ? req.body.gender : 'unknown';
+    const ageGroup = validAge.includes(req.body?.ageGroup) ? req.body.ageGroup : 'unknown';
+    initialState.profile = { gender, ageGroup };
+
     const graph = buildReportGraph();
     const stream = await graph.stream(initialState);
 
