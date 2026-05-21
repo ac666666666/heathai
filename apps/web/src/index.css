@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Noto+Sans:wght@300;400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #0891B2;
+    --color-on-primary: #FFFFFF;
+    --color-accent: #059669;
+    --color-on-accent: #FFFFFF;
+    --color-background: #ECFEFF;
+    --color-foreground: #164E63;
+    --color-muted: #E8F1F6;
+    --color-muted-foreground: #64748B;
+    --color-border: #A5F3FC;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: #ECFEFF;
+    color: #164E63;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Figtree', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+
+  *:focus-visible {
+    outline: 3px solid rgba(8, 145, 178, 0.4);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white font-medium rounded-lg px-5 py-2.5
+           transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed;
+    min-height: 44px;
+  }
+  .btn-primary:hover {
+    @apply bg-primary-700;
+  }
+  .btn-primary:active {
+    @apply bg-primary-800;
+  }
+  .btn-primary:focus-visible {
+    @apply ring-[3px] ring-primary/30 outline-none;
+  }
+
+  .btn-secondary {
+    @apply bg-surface-muted text-foreground font-medium rounded-lg px-5 py-2.5
+           transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed;
+    min-height: 44px;
+  }
+  .btn-secondary:hover {
+    @apply bg-slate-200;
+  }
+  .btn-secondary:active {
+    @apply bg-slate-300;
+  }
+  .btn-secondary:focus-visible {
+    @apply ring-[3px] ring-primary/30 outline-none;
+  }
+
+  .card {
+    @apply bg-white border border-border rounded-2xl shadow-card transition-shadow duration-200;
+  }
+  .card:hover {
+    @apply shadow-card-hover;
+  }
+
+  .card-padded {
+    @apply card p-5 lg:p-6;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Prose overrides for medical content */
+.prose-medical {
+  @apply text-foreground leading-relaxed;
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.prose-medical h1, .prose-medical h2, .prose-medical h3 {
+  font-family: 'Figtree', sans-serif;
+  @apply text-foreground;
+}
+
+.prose-medical h2 {
+  @apply text-xl font-semibold mt-6 mb-3;
+}
+
+.prose-medical h3 {
+  @apply text-lg font-semibold mt-4 mb-2;
+}
+
+.prose-medical p {
+  @apply mb-3;
+}
+
+.prose-medical ul, .prose-medical ol {
+  @apply my-3 pl-5;
+}
+
+.prose-medical li {
+  @apply mb-1.5;
+}
+
+.prose-medical strong {
+  @apply font-semibold text-foreground;
+}
+
+.prose-medical blockquote {
+  @apply border-l-4 border-primary/30 pl-4 italic text-foreground-muted my-4;
+}
+
+.prose-medical table {
+  @apply w-full border-collapse my-4 text-sm;
+}
+
+.prose-medical th {
+  @apply bg-primary-50 text-left px-3 py-2 font-semibold border-b border-border;
+}
+
+.prose-medical td {
+  @apply px-3 py-2 border-b border-border/50;
+}

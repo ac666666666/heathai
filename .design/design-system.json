@@ -1,0 +1,84 @@
+{
+  "name": "健康助手 Medical Design System",
+  "version": "1.0.0",
+  "style": "Accessible & Ethical",
+  "colors": {
+    "primary": "#0891B2",
+    "on-primary": "#FFFFFF",
+    "secondary": "#22D3EE",
+    "on-secondary": "#164E63",
+    "accent": "#059669",
+    "on-accent": "#FFFFFF",
+    "background": "#ECFEFF",
+    "foreground": "#164E63",
+    "card": "#FFFFFF",
+    "card-foreground": "#164E63",
+    "muted": "#E8F1F6",
+    "muted-foreground": "#64748B",
+    "border": "#A5F3FC",
+    "destructive": "#DC2626",
+    "on-destructive": "#FFFFFF",
+    "ring": "#0891B2"
+  },
+  "typography": {
+    "heading": "Figtree",
+    "body": "Noto Sans",
+    "cssImport": "@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Noto+Sans:wght@300;400;500;700&display=swap');",
+    "tailwind": {
+      "heading": ["Figtree", "sans-serif"],
+      "body": ["Noto Sans", "sans-serif"]
+    },
+    "scale": {
+      "xs": "0.75rem",
+      "sm": "0.875rem",
+      "base": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.25rem",
+      "2xl": "1.5rem",
+      "3xl": "1.875rem",
+      "4xl": "2.25rem"
+    }
+  },
+  "spacing": {
+    "unit": "0.25rem",
+    "scale": [0, 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64]
+  },
+  "borderRadius": {
+    "sm": "0.375rem",
+    "md": "0.5rem",
+    "lg": "0.75rem",
+    "xl": "1rem",
+    "2xl": "1.5rem"
+  },
+  "shadows": {
+    "sm": "0 1px 2px rgba(0,0,0,0.05)",
+    "md": "0 4px 6px rgba(0,0,0,0.07)",
+    "lg": "0 10px 15px rgba(0,0,0,0.08)",
+    "xl": "0 20px 25px rgba(0,0,0,0.1)"
+  },
+  "motion": {
+    "duration": {
+      "fast": "150ms",
+      "normal": "200ms",
+      "slow": "300ms"
+    },
+    "easing": {
+      "enter": "cubic-bezier(0, 0, 0.2, 1)",
+      "exit": "cubic-bezier(0.4, 0, 1, 1)",
+      "standard": "cubic-bezier(0.4, 0, 0.2, 1)"
+    }
+  },
+  "breakpoints": {
+    "sm": "640px",
+    "md": "768px",
+    "lg": "1024px",
+    "xl": "1280px",
+    "2xl": "1536px"
+  },
+  "accessibility": {
+    "minTouchTarget": "44px",
+    "minContrastRatio": 4.5,
+    "focusRingWidth": "3px",
+    "focusRingColor": "#0891B2"
+  }
+}

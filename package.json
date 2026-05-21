@@ -1,0 +1,19 @@
+{
+  "name": "health-ai",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "dev:web": "pnpm --filter web dev",
+    "dev:agent": "pnpm --filter agent dev",
+    "build": "pnpm -r build",
+    "ingest": "pnpm --filter agent ingest",
+    "fetch-kb": "python3 knowledge-base/scripts/fetch_huggingface.py all",
+    "fetch-wiki": "python3 knowledge-base/scripts/fetch_wiki.py"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "@types/node": "^20.12.0"
+  }
+}
